@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('sale_items', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('sale_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained();
+            $table->foreignId('purchase_item_id')->nullable()->constrained();
+            $table->integer('quantity');
+            $table->decimal('unit_price', 8, 2);
+            $table->decimal('unit_cost', 8, 2);
+            $table->decimal('profit', 8, 2);
             $table->timestamps();
         });
     }

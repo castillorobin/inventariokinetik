@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('purchase_items', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('purchase_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained();
+            $table->integer('quantity');
+            $table->integer('quantity_remaining'); // Clave para la gestión FIFO de costos
+            $table->decimal('unit_cost', 8, 2);
             $table->timestamps();
         });
     }

@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('purchases', function (Blueprint $table) {
             $table->id();
+            $table->string('supplier')->default('Temu');
+            $table->date('purchase_date');
+            $table->decimal('shipping_cost', 8, 2)->default(0.00);
             $table->timestamps();
         });
     }
