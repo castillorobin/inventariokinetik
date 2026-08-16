@@ -11,14 +11,15 @@
 <body class="bg-light">
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
-                <i class="bi bi-box-seam me-1"></i> Mi Inventario
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
+            <i class="bi bi-box-seam me-1"></i> Mi Inventario
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            @auth
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
@@ -33,17 +34,34 @@
                         <a class="nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}" href="{{ route('sales.index') }}">Ventas</a>
                     </li>
                 </ul>
-                <div class="d-flex gap-2">
+                <div class="d-flex align-items-center gap-2">
                     <a href="{{ route('purchases.create') }}" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-cart-plus me-1"></i> Nueva Compra
+                        <i class="bi bi-cart-plus me-1"></i> Compra
                     </a>
                     <a href="{{ route('sales.create') }}" class="btn btn-success btn-sm">
-                        <i class="bi bi-cash-stack me-1"></i> Nueva Venta
+                        <i class="bi bi-cash-stack me-1"></i> Venta
                     </a>
+                    <span class="text-white-50 small ms-2">{{ Auth::user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Cerrar Sesión">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
                 </div>
-            </div>
+            @else
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('login') }}">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('register') }}">Registrarse</a>
+                    </li>
+                </ul>
+            @endauth
         </div>
-    </nav>
+    </div>
+</nav>
 
     <main class="container pb-5">
         @if(session('success'))
