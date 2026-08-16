@@ -6,5 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Sale extends Model
 {
-    //
+    protected $fillable = ['channel', 'sale_date'];
+
+    public function items() {
+        return $this->hasMany(SaleItem::class);
+    }
 }
